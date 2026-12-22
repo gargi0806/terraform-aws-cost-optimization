@@ -1,0 +1,26 @@
+digraph AWS {
+  graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.36", ranksep="0.50", label="AWS sandbox provisioning | Terraform research companion", labelloc=t, fontsize=20, fontname="DejaVu Sans Bold", fontcolor="#18324B"];
+  node [shape=box, style="rounded,filled", fillcolor="#F2F6F9", color="#A9BFC9", fontcolor="#18324B", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.13"];
+  edge [color="#536575", fontcolor="#536575", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  config [label="Terraform\nProvider + resource tags", fillcolor="#DCEEF2"];
+  opt [shape=diamond, label="enable_sandbox?", fillcolor="#FFF4D9", color="#AF741B"];
+  disabled [label="FALSE (default)\nNo infrastructure resources", fillcolor="#E2F2EE", color="#137E87"];
+  enabled [label="TRUE (explicit opt-in)\nReview plan, charges and permissions", fillcolor="#FFF4D9", color="#AF741B"];
+  config -> opt;
+  opt -> disabled [label="false"];
+  opt -> enabled [label="true"];
+  vpc [label="VPC 10.20.0.0/16",fillcolor="#DCEEF2"];
+  subnet [label="Private subnet\n10.20.1.0/24"];
+  sg [label="Security group\nNo inbound or outbound rules"];
+  ec2 [label="Optional EC2 t3.micro\nNo public IP • encrypted gp3 • IMDSv2",fillcolor="#DCEEF2"];
+  s3 [label="Optional S3 bucket\nBlock public access",fillcolor="#DCEEF2"];
+  enabled -> vpc;
+  enabled -> s3;
+  vpc -> subnet;
+  vpc -> sg;
+  subnet -> ec2 [label="contains"];
+  sg -> ec2 [label="restricts"];
+  {rank=same;subnet;sg}
+  footer [shape=plaintext,label="Configuration diagram only — no AWS resources deployed.",fontsize=11,fontcolor="#536575"];
+  ec2 -> footer [style=invis]; s3 -> footer [style=invis];
+}

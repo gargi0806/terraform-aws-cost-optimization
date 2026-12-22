@@ -8,6 +8,18 @@ Gargi Verma, *Terraform-Based AWS Infrastructure Automation and Cost Optimizatio
 
 The lab demonstrates repeatable infrastructure creation, resource tagging, restricted network access, encrypted storage, and cost comparison. The example uses a private VPC/subnet, isolated security group, opt-in EC2 and S3. No paid resources are provisioned by default. It does not reproduce the paper's measurements or provide cloud pricing guarantees.
 
+## Visual overview
+
+### Optional AWS sandbox architecture
+
+![Terraform provisioning diagram: disabled by default, with explicit opt-in for VPC, private subnet, security group, EC2, and S3](docs/visuals/architecture.svg)
+
+### Illustrative cost comparison
+
+![Example baseline 2000 units versus optimized 1400 units: 30 percent arithmetic reduction](docs/visuals/illustrative-cost-comparison.svg)
+
+The sample values come from the cost utility example; this graph is **not** measured AWS spend. [Architecture diagram source](docs/visuals/architecture.dot).
+
 ## Project files
 
 - [Infrastructure configuration](main.tf)
