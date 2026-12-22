@@ -1,0 +1,6 @@
+# Safe sample. This does not provision resources by default.
+region         = "ap-south-1"
+enable_sandbox = false
+
+# Do not enable the sandbox without reviewing pricing, IAM permissions,
+# the plan, available credits and the cleanup checklist in docs/architecture.md.

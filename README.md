@@ -8,6 +8,13 @@ Gargi Verma, *Terraform-Based AWS Infrastructure Automation and Cost Optimizatio
 
 The lab demonstrates repeatable infrastructure creation, resource tagging, restricted network access, encrypted storage, and cost comparison. The example uses a private VPC/subnet, isolated security group, opt-in EC2 and S3. No paid resources are provisioned by default. It does not reproduce the paper's measurements or provide cloud pricing guarantees.
 
+## Project files
+
+- [Infrastructure configuration](main.tf)
+- [Safe example inputs](terraform.tfvars.example)
+- [Architecture, cost methodology and cleanup checklist](docs/architecture.md)
+- [Cost comparison utility](compare.py) and [unit tests](test_compare.py)
+
 ## Run locally
 
 ```bash
@@ -23,4 +30,4 @@ The sample cost inputs show the arithmetic for a 30% reduction, not fresh AWS me
 
 ## Validation
 
-Python arithmetic tests were run locally. Terraform CLI and AWS were not available for live validation; the included CI workflow installs Terraform and runs static validation without applying resources.
+Python arithmetic tests passed locally. The [GitHub Actions validation run](https://github.com/gargi0806/terraform-aws-cost-optimization/actions/runs/51146266006) completed successfully, including Terraform initialization and static validation. No AWS resources have been deployed.
